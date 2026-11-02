@@ -31,21 +31,24 @@ export function SiteNav() {
   const close = () => setOpen(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur">
+    <nav className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="font-display text-xl font-semibold">
-            GATE Saathi
+          <Link href="/" className="flex items-center gap-1.5">
+            <span className="font-display text-xl font-bold text-[var(--foreground)]">GATE</span>
+            <span className="font-display text-xl font-bold text-[var(--accent)]">Saathi</span>
           </Link>
-          <div className="hidden items-center gap-6 whitespace-nowrap xl:flex">
+          <div className="hidden items-center gap-1 whitespace-nowrap xl:flex">
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 aria-current={isActive(pathname, l.href) ? "page" : undefined}
                 className={cn(
-                  "text-sm transition-colors hover:text-[var(--foreground)]",
-                  isActive(pathname, l.href) ? "text-[var(--foreground)]" : "text-[var(--muted)]",
+                  "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors hover:bg-[var(--background-alt)] hover:text-[var(--foreground)]",
+                  isActive(pathname, l.href)
+                    ? "bg-[var(--accent-subtle)] text-[var(--accent)]"
+                    : "text-[var(--muted)]",
                 )}
               >
                 {l.label}
@@ -55,18 +58,29 @@ export function SiteNav() {
         </div>
 
         <div className="hidden items-center gap-3 whitespace-nowrap xl:flex">
-          <Link href="/daily" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">
+          <Link
+            href="/daily"
+            className={cn(
+              "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors hover:bg-[var(--background-alt)] hover:text-[var(--foreground)]",
+              isActive(pathname, "/daily")
+                ? "bg-[var(--accent-subtle)] text-[var(--accent)]"
+                : "text-[var(--muted)]",
+            )}
+          >
             Daily PYQ
           </Link>
           {status !== "loading" &&
             (user ? (
               <>
-                <Link href="/profile" className="text-sm text-[var(--foreground)] hover:text-[var(--accent)]">
+                <Link
+                  href="/profile"
+                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--background-alt)] hover:text-[var(--accent)]"
+                >
                   {user.name || "Profile"}
                 </Link>
                 <button
                   onClick={() => signOut()}
-                  className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--background-alt)] hover:text-[var(--foreground)]"
                 >
                   Sign out
                 </button>
@@ -74,9 +88,9 @@ export function SiteNav() {
             ) : (
               <Link
                 href={loginHref(pathname)}
-                className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
+                className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
               >
-                Sign In
+                Get started free
               </Link>
             ))}
           <ThemeToggle />
@@ -136,9 +150,9 @@ export function SiteNav() {
                 <Link
                   href={loginHref(pathname)}
                   onClick={close}
-                  className="mt-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-center text-sm font-medium text-[var(--accent-foreground)]"
+                  className="mt-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-center text-sm font-semibold text-[var(--accent-foreground)]"
                 >
-                  Sign In
+                  Get started free
                 </Link>
               ))}
           </div>

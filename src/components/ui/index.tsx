@@ -75,6 +75,30 @@ export function EmptyState({
   );
 }
 
+/** Small pill badge indicating access tier: Free, Premium, or New. */
+export function TierBadge({
+  tier,
+}: {
+  tier: "free" | "premium" | "new";
+}) {
+  const styles = {
+    free: "bg-[var(--success)]/10 text-[var(--success)]",
+    premium: "bg-[var(--accent-subtle)] text-[var(--accent)]",
+    new: "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400",
+  };
+  const labels = { free: "Free", premium: "Premium", new: "New" };
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        styles[tier],
+      )}
+    >
+      {labels[tier]}
+    </span>
+  );
+}
+
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
