@@ -7,3 +7,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Pin the Next.js runtime explicitly. Without it, deploys were published as the
+# raw .next folder (no functions, no routing) and every URL returned 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
