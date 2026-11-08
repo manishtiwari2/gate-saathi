@@ -82,7 +82,9 @@ Re-run the seed whenever `data/` changes. It keeps users' attempt history.
 1. Sign in at netlify.com with GitHub → **Add new site → Import an existing
    project** → pick `gate-saathi`. Netlify reads `netlify.toml`
    (`npm run build:deploy`, which runs `prisma migrate deploy` then `next build`)
-   and adds its Next.js runtime automatically.
+   and runs the Next.js runtime (`@netlify/plugin-nextjs`, pinned in
+   `netlify.toml` and `package.json`). If a deploy's summary says "No functions
+   deployed", the runtime didn't run and every URL will 404.
 2. Site configuration → **Environment variables**: add everything in the table
    above. Scope the database variables to the **Production** context only, or a
    deploy preview of a pull request with a migration would migrate production.
