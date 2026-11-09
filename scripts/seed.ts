@@ -38,7 +38,9 @@ type Tx = Omit<PrismaClient, "$connect" | "$disconnect" | "$on" | "$transaction"
 async function main() {
   console.log("Seeding from data/ …");
   // One transaction, so a failure part-way leaves the previous data in place.
-  await db.$transaction((tx) => seed(tx), { timeout: 300_000, maxWait: 30_000 });
+  // A remote database (Supabase in US East, seeded from India) costs about a
+  // second per query, so allow up to 30 minutes rather than failing at 5.
+  await db.$transaction((tx) => seed(tx), { timeout: 30 * 60_000, maxWait: 60_000 });
   console.log("Seed complete.");
 }
 
@@ -182,20 +184,17 @@ async function seed(db: Tx) {
     const path = join(DATA, "papers", `papers-${b.code.toUpperCase()}.json`);
     if (!existsSync(path)) continue;
     const data = readJson<{ papers?: Array<{ id: string; title: string; description?: string; totalQuestions?: number; totalMarks?: number; difficultyDistribution?: unknown; subjectBreakdown?: unknown }> }>(path);
-    for (const p of data.papers ?? []) {
-      await db.paper.create({
-        data: {
-          id: p.id,
-          branchCode: b.code,
-          title: p.title,
-          description: p.description ?? null,
-          totalQuestions: p.totalQuestions ?? 0,
-          totalMarks: p.totalMarks ?? 0,
-          meta: JSON.stringify({ difficultyDistribution: p.difficultyDistribution ?? null, subjectBreakdown: p.subjectBreakdown ?? null }),
-        },
-      });
-      paperCount++;
-    }
+    const rows = (data.papers ?? []).map((p) => ({
+      id: p.id,
+      branchCode: b.code,
+      title: p.title,
+      description: p.description ?? null,
+      totalQuestions: p.totalQuestions ?? 0,
+      totalMarks: p.totalMarks ?? 0,
+      meta: JSON.stringify({ difficultyDistribution: p.difficultyDistribution ?? null, subjectBreakdown: p.subjectBreakdown ?? null }),
+    }));
+    await db.paper.createMany({ data: rows });
+    paperCount += rows.length;
   }
   console.log(`  papers: ${paperCount}`);
 
@@ -239,9 +238,7 @@ async function seed(db: Tx) {
       maxMarks: pick(prev?.maxMarks, c.maxMarks),
     });
   }
-  for (const c of merged.values()) {
-    await db.cutoff.create({ data: c });
-  }
+  await db.cutoff.createMany({ data: [...merged.values()] });
   const seenCutoff = merged;
   console.log(`  cutoffs: ${seenCutoff.size}`);
 
