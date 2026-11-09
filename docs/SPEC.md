@@ -21,9 +21,9 @@ GATE Saathi is an authorized reconstruction of `https://www.padhaishuru.com`. Th
 - **Free (signed-in)** — study rooms, PYQ quiz/browse, dashboard, streaks, leaderboard, limited AI doubts (reference: 5/day), free library resources.
 - **Premium** — unlimited doubts, topic heatmap, premium library content, and (intended) global study chat. Entitlement is modeled as `User.plan` (`free` | `premium`), with `isPremium` derived. The billing half is not yet built (see [FEATURES.md](FEATURES.md) and issue #9).
 
-## Scope — the 20 GATE branches
+## Scope — GATE CS & IT only
 
-`cs, ec, ee, me, ce, in, pi, ch, bt, mt, xe, xl, tf, pe, ey, ma, ar, ag, gg, ph` — with their display names and icons defined in `src/lib/branches.ts`.
+GATE Saathi covers one paper: **Computer Science and Information Technology (`cs`)**, defined in `src/lib/branches.ts`. The reference covers 20 branches; we narrowed to CS to go deep rather than wide (official papers 2007–2026, PYQs, cutoffs, predictor). `/pyqs` and `/predicted-papers` go straight to the CS pages, and links to other branches (for example `/pyqs/ee`) redirect there. Other branches' data files were removed from `data/` (still in git history).
 
 ## Functional requirements by domain
 
@@ -33,7 +33,7 @@ GATE Saathi is an authorized reconstruction of `https://www.padhaishuru.com`. Th
 - Attempts are recorded per user. Grading uses a verified answer key when one exists; otherwise it is reported as unverified.
 
 ### Mock papers
-- Trend-based predicted papers, several per branch, with real metadata (title, totals, difficulty split, subject breakdown).
+- Trend-based predicted papers for CS, with real metadata (title, totals, difficulty split, subject breakdown).
 - Full per-question paper sets were auth-gated upstream and could not be collected; paper pages show metadata plus a sign-in gate, matching the reference's own gating.
 
 ### AI doubt engine
@@ -45,7 +45,7 @@ GATE Saathi is an authorized reconstruction of `https://www.padhaishuru.com`. Th
 - Estimates rank from a GATE score using historical qualifying statistics, transparently labelled an estimate. The true score→rank mapping is published only post-results, so this is a model, not the official formula.
 
 ### Cutoffs
-- Historical qualifying cutoffs per branch/year/category, plus applicant/qualified totals and qualifying rate. Real collected data.
+- Historical GATE CS qualifying cutoffs per year/category, plus applicant/qualified totals and qualifying rate. Real collected data.
 
 ### Study rooms
 - Create or join a private room by key; focus timer; chat; member presence; shared files.

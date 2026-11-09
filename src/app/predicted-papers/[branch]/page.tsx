@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { getBranch, BRANCH_CODES } from "@/lib/branches";
+import { getBranch, BRANCH_CODES, DEFAULT_BRANCH } from "@/lib/branches";
 import { Kicker, Card, Badge } from "@/components/ui";
 
 // Built from the database; refresh hourly so new or re-seeded data shows up
@@ -38,20 +38,14 @@ export default async function BranchPapersPage({
 }) {
   const { branch } = await params;
   const b = getBranch(branch);
-  if (!b) notFound();
+  // Old links to other branches land on the CS papers.
+  if (!b) permanentRedirect(`/predicted-papers/${DEFAULT_BRANCH.code}`);
 
   const papers = await db.paper.findMany({ where: { branchCode: b.code }, orderBy: { id: "asc" } });
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <nav className="text-sm text-[var(--muted)]">
-        <Link href="/predicted-papers" className="hover:text-[var(--foreground)]">
-          Mock Papers
-        </Link>{" "}
-        / <span className="text-[var(--foreground)]">{b.displayName}</span>
-      </nav>
-
-      <header className="mt-4">
+      <header>
         <Kicker>{b.code.toUpperCase()} · Trend-based mock papers</Kicker>
         <h1 className="mt-2 font-display text-4xl">GATE {b.displayName} Mock Papers</h1>
         <p className="mt-3 max-w-2xl text-[var(--muted)]">
@@ -62,7 +56,7 @@ export default async function BranchPapersPage({
       </header>
 
       {papers.length === 0 ? (
-        <p className="mt-10 text-[var(--muted)]">No papers available for this branch yet.</p>
+        <p className="mt-10 text-[var(--muted)]">No papers available yet.</p>
       ) : (
         <div className="mt-10 space-y-6">
           {papers.map((p) => {

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ExamCountdown } from "@/components/ExamCountdown";
 import { ButtonLink, Card, Kicker, TierBadge } from "@/components/ui";
 import { ExampleRoomCard } from "@/components/home/ExampleRoomCard";
-import { BRANCHES } from "@/lib/branches";
 
 const STEPS = [
   { n: "01", title: "Create a room", body: "Start a private study room in a few seconds. Each room gets a short room key you can share with anyone." },
@@ -20,15 +19,15 @@ const FEATURES: { href: string; title: string; body: string; icon: string; tier:
 ];
 
 const TOOLS: { href: string; title: string; body: string; icon: string; tier: "free" | "premium" | "new" }[] = [
-  { href: "/pyqs",             icon: "📝", tier: "free",    title: "PYQ library",              body: "Previous-year questions organized by branch, subject and topic. Practice in browse or quiz mode." },
+  { href: "/pyqs/cs",          icon: "📝", tier: "free",    title: "PYQ library",              body: "GATE CS & IT previous-year questions organized by subject and topic. Practice in browse or quiz mode." },
   { href: "/doubts",           icon: "🤖", tier: "premium", title: "AI doubt engine",           body: "Step-by-step explanations for GATE doubts. 5 questions a day free, unlimited on Premium." },
-  { href: "/predicted-papers", icon: "📄", tier: "free",    title: "Trend-based mock papers",   body: "4 practice papers per branch, modelled on historical question patterns. Free to preview." },
+  { href: "/predicted-papers/cs", icon: "📄", tier: "free",    title: "Trend-based mock papers",   body: "4 CS practice papers modelled on historical question patterns. Free to preview." },
 ];
 
 const FAQS = [
   { q: "Is GATE Saathi free?",              a: "Yes. The PYQ library, study rooms, predictor and cutoffs are free to use. Premium adds unlimited AI doubts, the global study chat and the topic heatmap." },
   { q: "How do study rooms work?",          a: "Create a private room and you get a short room key. Share it with friends; they join from the Rooms page. Each room has a focus timer, chat and a member list showing who's online." },
-  { q: "Which GATE branches are covered?",  a: "20 GATE branches have PYQs and mock-paper outlines — CS, EC, EE, ME, CE, CH, MA, PH, IN, BT and more. Question coverage varies by branch." },
+  { q: "Which GATE paper is covered?",      a: "GATE Saathi is built for Computer Science & IT (CS). Every official GATE CS paper from 2007 to 2026, the PYQ library, cutoffs and the rank predictor are all for CS." },
   { q: "Are the mock papers real predictions?", a: "No. They are practice simulations modelled on historical question patterns, not predictions of the actual paper." },
   { q: "Does it work on Android?",          a: "Yes. The site is responsive and works in any modern mobile browser." },
 ];
@@ -55,14 +54,14 @@ export default function HomePage() {
             </div>
             <p className="mt-4 text-sm text-[var(--muted)]">
               Just here for questions?{" "}
-              <Link href="/pyqs" className="text-[var(--accent)] hover:underline">
+              <Link href="/pyqs/cs" className="text-[var(--accent)] hover:underline">
                 Browse the free PYQ library
               </Link>
             </p>
             <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-[var(--muted)]">
               <li className="flex items-center gap-1.5"><span className="text-[var(--success)] font-bold">✓</span> Free to start, no card required</li>
               <li className="flex items-center gap-1.5"><span className="text-[var(--success)] font-bold">✓</span> Private rooms with a room key</li>
-              <li className="flex items-center gap-1.5"><span className="text-[var(--success)] font-bold">✓</span> PYQs across 20 GATE branches</li>
+              <li className="flex items-center gap-1.5"><span className="text-[var(--success)] font-bold">✓</span> Every official GATE CS paper, 2007–2026</li>
             </ul>
             <div className="mt-6 max-w-md">
               <ExamCountdown compact />
@@ -145,37 +144,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Mock paper branches ── */}
+      {/* ── Official CS papers ── */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="flex items-end justify-between">
-          <div>
-            <Kicker>All branches</Kicker>
-            <h2 className="mt-3 font-display text-4xl">Mock papers for every GATE branch</h2>
-            <p className="mt-3 max-w-2xl text-[var(--muted)]">
-              Practice simulations based on historical patterns, not predictions of the real paper.
-            </p>
+        <div className="rounded-[var(--radius-card)] border border-[var(--accent)] bg-[var(--accent-subtle)] p-8">
+          <Kicker>Built for GATE CS &amp; IT</Kicker>
+          <h2 className="mt-3 font-display text-4xl">Every official GATE CS paper, 2007–2026</h2>
+          <p className="mt-3 max-w-2xl text-[var(--muted)]">
+            Solve the real papers as published, check answers against the official key, or take a timed
+            3-hour mock with GATE marking.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href="/papers">Practice official papers</ButtonLink>
+            <ButtonLink href="/pyqs/cs" variant="secondary">Browse PYQs by subject</ButtonLink>
           </div>
-          <Link
-            href="/predicted-papers"
-            className="hidden shrink-0 text-sm font-medium text-[var(--accent)] hover:underline sm:block"
-          >
-            All branches →
-          </Link>
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5" style={{ listStyle: "none" }}>
-          {BRANCHES.map((b) => (
-            <li key={b.code}>
-              <Link
-                href={`/predicted-papers/${b.code}`}
-                aria-label={`GATE ${b.code.toUpperCase()} mock papers`}
-                className="flex items-center gap-2 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-sm"
-              >
-                <span aria-hidden>{b.icon}</span>
-                <span className="font-medium uppercase">{b.code}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* ── FAQ ── */}

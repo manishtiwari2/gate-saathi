@@ -37,6 +37,8 @@ Before claiming a change works, run `npm run typecheck`, `npm run lint`, `npm te
 
 ## Gotchas (these have bitten us)
 
+- **GATE CS & IT only.** `src/lib/branches.ts` lists one paper, `cs`. `/pyqs` and `/predicted-papers` redirect to the CS pages, and the seed removes rows for any other branch. Don't add branch pickers back; to cover another paper, add it to that list and add its data files.
+
 - **Restart the dev server after `prisma generate` or `prisma migrate`.** The running server holds a stale Prisma client and the symptom is a confusing API 500 with an empty body. This is the single most common false alarm in this repo.
 - **Prisma CLI reads `.env`, not `.env.local`.** `DATABASE_URL` and `DIRECT_URL` must be in `.env` for `prisma migrate`/`generate` to work. The app and the seed script read both; `scripts/seed.ts` has its own small dotenv loader at the top.
 - **Postgres only.** Local dev uses `docker compose up -d`; production uses Supabase (transaction pooler `DATABASE_URL`, session pooler `DIRECT_URL`). **Every table has row-level security enabled with no policies** so Supabase's public Data API can't read it (Prisma is the owner and bypasses RLS): any migration that creates a table must also `ENABLE ROW LEVEL SECURITY` on it. The old SQLite migrations were replaced by the `0_init` baseline.

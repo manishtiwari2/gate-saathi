@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { getBranch, BRANCH_CODES } from "@/lib/branches";
+import { getBranch, BRANCH_CODES, DEFAULT_BRANCH } from "@/lib/branches";
 import { Kicker } from "@/components/ui";
 import { SubjectPicker } from "@/components/pyq/SubjectPicker";
 
@@ -17,10 +17,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { branch } = await params;
   const b = getBranch(branch);
-  if (!b) return { title: "GATE PYQs" };
+  if (!b) return { title: "GATE CS PYQs" };
   return {
     title: `GATE ${b.code.toUpperCase()} PYQs: ${b.displayName} Previous Year Questions`,
-    description: `Previous-year GATE questions for ${b.displayName}, organized by subject and topic.`,
+    description: `Free previous-year GATE ${b.code.toUpperCase()} questions, organized by subject and topic. Filter by year and practise.`,
   };
 }
 
@@ -34,7 +34,8 @@ export default async function BranchPyqPage({
   const { branch } = await params;
   const { subject } = await searchParams;
   const b = getBranch(branch);
-  if (!b) notFound();
+  // Old links to other branches (/pyqs/ee, ...) land on the CS questions.
+  if (!b) permanentRedirect(`/pyqs/${DEFAULT_BRANCH.code}`);
 
   const subjects = await db.subject.findMany({
     where: { branchCode: b.code },
@@ -53,22 +54,30 @@ export default async function BranchPyqPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <nav className="text-sm text-[var(--muted)]">
-        <Link href="/pyqs" className="hover:text-[var(--foreground)]">
-          PYQs
-        </Link>{" "}
-        / <span className="text-[var(--foreground)]">{b.displayName}</span>
-      </nav>
-
-      <header className="mt-4">
-        <Kicker>{b.code.toUpperCase()} · Previous-year questions</Kicker>
-        <h1 className="mt-2 font-display text-4xl">{b.displayName}</h1>
+      <header>
+        <Kicker>GATE {b.code.toUpperCase()} · Previous-year questions</Kicker>
+        <h1 className="mt-2 font-display text-4xl">{b.displayName} PYQs</h1>
+        <p className="mt-3 max-w-2xl text-[var(--muted)]">
+          Real GATE questions by subject and topic. Free to browse and practise, no account needed. Sign in
+          to record your graded attempts.
+        </p>
         {b.note && <p className="mt-3 max-w-2xl text-sm text-[var(--muted)]">{b.note}</p>}
       </header>
 
+      <Link
+        href="/papers"
+        className="mt-8 block rounded-[var(--radius-card)] border border-[var(--accent)] bg-[var(--accent-subtle)] p-5 hover:bg-[var(--background-alt)]"
+      >
+        <p className="font-semibold">The official GATE CS papers, 2007–2026 →</p>
+        <p className="mt-1 text-sm text-[var(--muted)]">
+          Solve the real question papers as published, check answers against the official key, or take a
+          timed 3-hour mock with GATE marking.
+        </p>
+      </Link>
+
       <div className="mt-10">
         {subjectItems.length === 0 ? (
-          <p className="text-[var(--muted)]">No questions available for this branch yet.</p>
+          <p className="text-[var(--muted)]">No questions available yet.</p>
         ) : (
           <SubjectPicker branchCode={b.code} subjects={subjectItems} initialSubject={subject} />
         )}

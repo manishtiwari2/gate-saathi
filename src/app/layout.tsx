@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | GATE Saathi",
   },
   description:
-    "GATE prep with friends: previous-year questions, practice papers, AI doubt help and study rooms to stay on track together.",
+    "GATE CS & IT prep with friends: every official GATE CS paper, previous-year questions, AI doubt help and study rooms to stay on track together.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

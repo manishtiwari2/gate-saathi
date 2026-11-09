@@ -8,9 +8,9 @@ import { ThemeToggle } from "./ThemeToggle";
 import { cn, loginHref } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/pyqs", label: "PYQs" },
+  { href: "/pyqs/cs", label: "PYQs" },
   { href: "/papers", label: "Past Papers" },
-  { href: "/predicted-papers", label: "Mock Papers" },
+  { href: "/predicted-papers/cs", label: "Mock Papers" },
   { href: "/doubts", label: "AI Tutor" },
   { href: "/predictor", label: "Predictor" },
   { href: "/cutoffs", label: "Cutoffs" },

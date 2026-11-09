@@ -26,7 +26,6 @@ test("PYQs: pick a subject, filter by year, answer a question", async ({ page })
 test("predictor: qualifying verdict follows the category cutoff", async ({ page }) => {
   await gotoReady(page, "/predictor");
   await page.getByLabel(/expected marks/i).fill("26");
-  await page.getByLabel("Branch").selectOption("cs");
 
   await page.getByLabel("Category").selectOption("general");
   await page.getByRole("button", { name: /Estimate my rank/ }).click();
@@ -41,4 +40,13 @@ test("mock papers link to real PYQs instead of a sign-in loop", async ({ page })
   await gotoReady(page, "/predicted-papers/cs");
   const link = page.getByRole("link", { name: /Practice CS previous-year questions/ }).first();
   await expect(link).toHaveAttribute("href", "/pyqs/cs");
+});
+
+test("branch pickers go straight to CS", async ({ page }) => {
+  await gotoReady(page, "/pyqs");
+  await expect(page).toHaveURL(/\/pyqs\/cs$/);
+  await gotoReady(page, "/pyqs/ee");
+  await expect(page).toHaveURL(/\/pyqs\/cs$/);
+  await gotoReady(page, "/predicted-papers");
+  await expect(page).toHaveURL(/\/predicted-papers\/cs$/);
 });

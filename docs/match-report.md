@@ -11,7 +11,7 @@ Every publicly linked route from the reference is implemented, plus the authenti
 | Reference route | Built | Functional status |
 |---|---|---|
 | `/` | ✅ | Full — all sections reproduced |
-| `/pyqs` | ✅ | Full — branch grid + live search, real data |
+| `/pyqs` | ⚠️ intentional | Redirects to `/pyqs/cs`: the app covers GATE CS & IT only (see SPEC.md) |
 | `/pyqs/[branch]` | ✅ | Full — subjects, browse + quiz, real grading |
 | `/predicted-papers` | ✅ | Full — branch index from real paper metadata |
 | `/predicted-papers/[branch]` | ✅ | Full — paper cards (difficulty/subject breakdown); full-paper practice gated to sign-in (matches reference) |

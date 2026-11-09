@@ -71,7 +71,7 @@ ai/doubt  ai/doubt/free
 - `anthropic.ts` — `answerDoubt()` returns `{ available: false }` when no key, else calls the Messages API; `isAiConfigured()`.
 - `predictor.ts` — `estimateRank()` exponential-decay model over historical stats (unit-tested).
 - `stats.ts` — `dailyTotals()`, `computeStreak()` (unit-tested).
-- `branches.ts` — the 20 GATE branches in display order.
+- `branches.ts` — the GATE papers covered: only CS & IT. Pages, the seed and the APIs all read this list.
 - `rooms.ts` — room helpers.
 
 ## Realtime

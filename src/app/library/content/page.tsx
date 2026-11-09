@@ -18,7 +18,7 @@ export default async function LibraryContentPage() {
         <header className="max-w-2xl">
           <h1 className="font-display text-4xl">Library Content</h1>
           <p className="mt-3 text-lg text-[var(--muted)]">
-            Browse published study materials by GATE branch and subject.
+            Browse published GATE CS study materials by subject.
           </p>
         </header>
 

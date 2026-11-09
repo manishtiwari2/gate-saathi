@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
+import { DEFAULT_BRANCH } from "@/lib/branches";
 import { Kicker } from "@/components/ui";
 import { CutoffTable, type CutoffRow } from "./CutoffTable";
 
@@ -8,13 +9,14 @@ import { CutoffTable, type CutoffRow } from "./CutoffTable";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "GATE Cutoff Marks: Previous Years, All Branches",
-  description: "Historical GATE qualifying cutoff marks by year, branch and category.",
+  title: "GATE CS Cutoff Marks: Previous Years by Category",
+  description: "Historical GATE CS & IT qualifying cutoff marks by year and category.",
 };
 
 export default async function CutoffsPage() {
   const cutoffs = await db.cutoff.findMany({
-    orderBy: [{ year: "desc" }, { branchCode: "asc" }],
+    where: { branchCode: DEFAULT_BRANCH.code },
+    orderBy: { year: "desc" },
   });
 
   const rows: CutoffRow[] = cutoffs.map((c) => ({
@@ -34,9 +36,9 @@ export default async function CutoffsPage() {
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
       <div className="max-w-2xl">
         <Kicker>Cutoffs</Kicker>
-        <h1 className="mt-3 font-display text-5xl">GATE Cutoff Marks</h1>
+        <h1 className="mt-3 font-display text-5xl">GATE CS Cutoff Marks</h1>
         <p className="mt-4 text-lg text-[var(--muted)]">
-          Qualifying cutoff marks from previous years, by branch and category.
+          Qualifying cutoff marks for GATE CS & IT in previous years, by category.
         </p>
       </div>
       <div className="mt-10">

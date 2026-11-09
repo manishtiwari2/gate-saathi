@@ -4,11 +4,11 @@ Status legend: **public** = reachable logged-out; **auth** = needs sign-in; **40
 
 | Route | Title | Status | Rendering | Purpose / key UI |
 |---|---|---|---|---|
-| `/` | Study for GATE with Friends | public | SSR | Marketing home: hero with example study-room card, 3-step "how it works", feature grid, GATE-tools grid, mock-paper branch grid, FAQ accordion, CTA, footer. |
-| `/pyqs` | GATE PYQs by branch | public | SSR | Branch picker (20 branches) + branch search box; "practice every question, free" section. |
+| `/` | Study for GATE with Friends | public | SSR | Marketing home: hero with example study-room card, 3-step "how it works", feature grid, GATE-tools grid, official CS papers callout, FAQ accordion, CTA, footer. |
+| `/pyqs` | — | public | redirect | Redirects to `/pyqs/cs` (CS & IT only). |
 | `/pyqs/{branch}` | GATE {BRANCH} PYQs | public | client | Subject list with per-subject/topic counts; selecting a subject loads questions in browse/quiz mode. Query form `?subject=`. |
-| `/predicted-papers` | GATE 2027 Mock Tests | public | SSR | Intro + branch grid linking to per-branch papers. |
-| `/predicted-papers/{branch}` | GATE 2027 {BRANCH} Mock Tests | public | client | 4 trend-based papers per branch (title, totals, difficulty split, subject breakdown). Preview free; full paper needs sign-in. |
+| `/predicted-papers` | — | public | redirect | Redirects to `/predicted-papers/cs` (CS & IT only). |
+| `/predicted-papers/{branch}` | GATE 2027 {BRANCH} Mock Tests | public | client | 4 trend-based CS papers (title, totals, difficulty split, subject breakdown). Preview free; full paper needs sign-in. |
 | `/doubts` | AI Doubt Solver | public→auth | client | AI doubt engine; 5/day free, unlimited premium. Question input + branch/subject context. |
 | `/predictor` | GATE Rank Predictor | public | client | Marks + branch inputs → estimated AIR. Client-side calc. |
 | `/cutoffs` | GATE Cutoff Marks | public | client | Historical cutoff table by year/branch/category. |

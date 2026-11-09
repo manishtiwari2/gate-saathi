@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const FREE = [
-  "Previous-year questions for every branch",
+  "GATE CS previous-year questions by subject and topic",
   "Official GATE CS papers with practice and timed mocks",
   "Rank predictor and cutoffs",
   "Study rooms, focus timer and dashboard",
