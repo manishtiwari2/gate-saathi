@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, Card, Input } from "@/components/ui";
-import { BRANCHES } from "@/lib/branches";
+import { DEFAULT_BRANCH } from "@/lib/branches";
 
 interface Result {
   branch: string;
@@ -27,7 +27,6 @@ const CATEGORY_LABELS: Record<Category, string> = {
 
 export function PredictorForm() {
   const [marks, setMarks] = useState("");
-  const [branch, setBranch] = useState("cs");
   const [category, setCategory] = useState<Category>("general");
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +43,7 @@ export function PredictorForm() {
     }
     setLoading(true);
     try {
-      const r = await fetch(`/api/predictor?branch=${branch}&marks=${m}&category=${category}`);
+      const r = await fetch(`/api/predictor?branch=${DEFAULT_BRANCH.code}&marks=${m}&category=${category}`);
       const j = await r.json();
       if (!r.ok) {
         setError(j?.error?.message ?? "Could not estimate rank.");
@@ -78,23 +77,6 @@ export function PredictorForm() {
               onChange={(e) => setMarks(e.target.value)}
               required
             />
-          </div>
-          <div>
-            <label htmlFor="branch" className="mb-1 block text-sm font-medium">
-              Branch
-            </label>
-            <select
-              id="branch"
-              value={branch}
-              onChange={(e) => setBranch(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm"
-            >
-              {BRANCHES.map((b) => (
-                <option key={b.code} value={b.code}>
-                  {b.displayName} ({b.code.toUpperCase()})
-                </option>
-              ))}
-            </select>
           </div>
           <div>
             <label htmlFor="category" className="mb-1 block text-sm font-medium">

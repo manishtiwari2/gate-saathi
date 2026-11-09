@@ -16,7 +16,7 @@ For the behavior contract see [SPEC.md](SPEC.md); for divergences from the refer
 |---|---|---|
 | Homepage + marketing pages | ✅ | `/`, `/how-it-works`, `/syllabus-changes`, `/privacy`, `/terms` |
 | Navigation, footer, dark mode | ✅ | tokens-driven; mobile menu |
-| PYQ browse (branch → subject → topic) | ✅ | 20 branches, 213 subjects, 559 real questions |
+| PYQ browse (subject → topic) | ✅ | GATE CS & IT only: 13 subjects, 61 real questions |
 | PYQ quiz mode + attempts | ✅ | attempts recorded; grading honest |
 | Verified answer keys | ⛔ | blocked by upstream grading 500; see below |
 | Official GATE CS papers (`/papers`) | ✅ | 32 official papers 2007–2026; 9 with official keys: practice checking + timed mock with GATE marking |

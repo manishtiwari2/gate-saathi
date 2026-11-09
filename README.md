@@ -71,12 +71,12 @@ says so honestly rather than fabricating a value.
 
 ## Features
 
-- 📚 **PYQ library** — 20 GATE branches, 213 subjects, 559 real questions; browse and timed quiz modes with recorded attempts and honest grading.
+- 📚 **PYQ library** — GATE CS & IT: 13 subjects, 61 real questions (2021–2024); browse and timed quiz modes with recorded attempts and honest grading.
 - 🗂️ **Official GATE CS papers, 2007–2026** — all 32 official papers as published (PDF), 9 with the official answer key: practise with instant checking, or take a timed 3-hour mock with real GATE marking (negative marking, MSQ/NAT, marks-to-all). Papers without a key say so.
 - 📝 **Mock papers** — trend-based predicted papers with real metadata (totals, difficulty split, subject breakdown).
 - 🤖 **AI doubt engine** — ask a doubt, get an answer from the Anthropic API; free-tier daily limit; degrades to "coming soon" when no key is set (never a fake answer).
 - 📈 **Rank predictor** — estimates rank from a GATE score using historical qualifying statistics, transparently labelled an estimate.
-- 📊 **Cutoffs** — historical qualifying cutoffs per branch, year and category.
+- 📊 **Cutoffs** — historical GATE CS qualifying cutoffs by year and category.
 - 👥 **Study rooms** — create/join by key, shared focus timer, live chat and member presence (HTTP polling), shared files.
 - 🏛️ **Virtual library world** — a 2D canvas with WASD movement, zones and live presence.
 - 🔥 **Dashboard, streaks, leaderboard, heatmap** — activity tracking, daily goals, study-time leaderboard, and a premium topic heatmap.

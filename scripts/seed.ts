@@ -1,5 +1,7 @@
 /**
  * Seeds the database from collected reference data under data/.
+ * Only the papers in src/lib/branches.ts (GATE CS & IT) are loaded; rows for
+ * any other branch left from older seeds are removed.
  * Idempotent: upserts branches, subjects, topics and questions (questions keep
  * their collected id, so users' attempts survive a reseed) and replaces papers
  * and cutoffs. Questions no longer in data/ are removed along with their
@@ -8,7 +10,7 @@
 import { PrismaClient } from "@prisma/client";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { BRANCHES } from "../src/lib/branches";
+import { BRANCHES, BRANCH_CODES } from "../src/lib/branches";
 import { gradeAnswer, PAPER_OPTIONS } from "../src/lib/grading";
 
 // Load env from .env / .env.local for standalone runs (Prisma Client, unlike
@@ -62,9 +64,13 @@ async function seed(db: Tx) {
     };
   })();
 
+  // Only the papers in BRANCHES (CS). The collected file holds other
+  // branches too; they are skipped here and removed from the database below.
+  const kept = Object.entries(collected.all).filter(([code]) => BRANCH_CODES.includes(code.toLowerCase()));
+
   // real per-branch counts from what we actually have
   const realCounts: Record<string, number> = {};
-  for (const [code, qs] of Object.entries(collected.all)) realCounts[code.toLowerCase()] = qs.length;
+  for (const [code, qs] of kept) realCounts[code.toLowerCase()] = qs.length;
 
   // ---- reset tables that hold no user data ----
   await db.cutoff.deleteMany();
@@ -72,8 +78,14 @@ async function seed(db: Tx) {
 
   // Drop questions that are no longer in the collected data (this also
   // removes rows from older seeds that used generated ids).
-  const collectedIds = Object.values(collected.all).flat().map((q) => q.id as string);
+  const collectedIds = kept.flatMap(([, qs]) => qs).map((q) => q.id as string);
   await db.question.deleteMany({ where: { id: { notIn: collectedIds } } });
+
+  // Remove branches no longer covered, with their subjects and topics. Their
+  // questions (and attempts on them) were removed just above.
+  await db.topic.deleteMany({ where: { subject: { branchCode: { notIn: BRANCH_CODES } } } });
+  await db.subject.deleteMany({ where: { branchCode: { notIn: BRANCH_CODES } } });
+  await db.branch.deleteMany({ where: { code: { notIn: BRANCH_CODES } } });
 
   // ---- branches ----
   const branchMeta = readJson<{ branches: Array<{ branchCode: string; branchName: string; displayName: string; yearMin: number; yearMax: number }> }>(
@@ -129,7 +141,7 @@ async function seed(db: Tx) {
   // ---- questions ----
   let qCount = 0;
   let verified = 0;
-  for (const [codeRaw, qs] of Object.entries(collected.all)) {
+  for (const [codeRaw, qs] of kept) {
     const code = codeRaw.toLowerCase();
     for (const q of qs) {
       const subjectName = (q.subjectName as string) ?? "General";
@@ -210,6 +222,7 @@ async function seed(db: Tx) {
   const pick = <T>(a: T | null | undefined, b: T | null | undefined): T | null => (a ?? b ?? null);
   for (const c of cutoffs) {
     const code = c.branchCode.toLowerCase();
+    if (!BRANCH_CODES.includes(code)) continue;
     const key = `${c.year}::${code}`;
     const prev = merged.get(key);
     merged.set(key, {

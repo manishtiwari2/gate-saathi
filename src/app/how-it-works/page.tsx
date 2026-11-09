@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const LOOP = [
-  { title: "Pick a subject", body: "Choose your GATE branch and a subject, and filter previous-year questions by year." },
+  { title: "Pick a subject", body: "Choose a GATE CS subject and filter previous-year questions by year." },
   { title: "Practise", body: "Work through questions in browse mode, or one at a time in quiz mode." },
   { title: "Check your answer", body: "Questions with a verified official answer key are graded instantly. Each question shows whether its key is verified yet." },
   { title: "Clear the doubt", body: "Stuck? Send the question to the AI tutor for a step-by-step explanation (5 a day free)." },
@@ -17,7 +17,7 @@ const LOOP = [
 
 const PLAN = [
   { title: "Know where you stand", body: "The rank predictor estimates your All-India rank from expected marks and checks it against your category's qualifying cutoff." },
-  { title: "Know the bar", body: "Past cutoffs for every branch, by category, so you can set a realistic target." },
+  { title: "Know the bar", body: "Past GATE CS cutoffs by category, so you can set a realistic target." },
   { title: "Know what changed", body: "A checklist of the GATE 2027 paper and syllabus changes, each traced to the official brochure." },
   { title: "Know the date", body: "A countdown to the first GATE 2027 exam day on your dashboard." },
 ];

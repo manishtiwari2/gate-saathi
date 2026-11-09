@@ -23,7 +23,7 @@ export async function withUser(
             <SignInLink />
           </div>
           <p className="mt-4 text-xs text-[var(--muted)]">
-            Or <Link href="/pyqs" className="text-[var(--accent)] hover:underline">browse free PYQs</Link>.
+            Or <Link href="/pyqs/cs" className="text-[var(--accent)] hover:underline">browse free PYQs</Link>.
           </p>
         </Card>
       </div>

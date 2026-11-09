@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button, Card, Textarea } from "@/components/ui";
-import { BRANCHES } from "@/lib/branches";
+import { DEFAULT_BRANCH } from "@/lib/branches";
 
 type Status =
   | { kind: "idle" }
@@ -16,19 +16,16 @@ type Status =
 
 export function DoubtsClient() {
   const [question, setQuestion] = useState("");
-  const [branch, setBranch] = useState("cs");
   const [subject, setSubject] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [remaining, setRemaining] = useState<number | null>(null);
   const [isPremium, setIsPremium] = useState(false);
 
-  // Prefill from a PYQ's "Ask the AI tutor" link (?q=&branch=&subject=).
+  // Prefill from a PYQ's "Ask the AI tutor" link (?q=&subject=).
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const q = sp.get("q");
-    const b = sp.get("branch");
     if (q) setQuestion(q.slice(0, 4000));
-    if (b && BRANCHES.some((x) => x.code === b)) setBranch(b);
     const s = sp.get("subject");
     if (s) setSubject(s.slice(0, 120));
   }, []);
@@ -52,7 +49,7 @@ export function DoubtsClient() {
       const res = await fetch("/api/ai/doubt", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question, branch, subject: subject || undefined }),
+        body: JSON.stringify({ question, branch: DEFAULT_BRANCH.code, subject: subject || undefined }),
       });
       if (res.status === 401) return setStatus({ kind: "signin" });
       if (res.status === 402) return setStatus({ kind: "limit" });
@@ -83,36 +80,17 @@ export function DoubtsClient() {
               required
             />
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label htmlFor="b" className="mb-1 block text-sm font-medium">
-                Branch
-              </label>
-              <select
-                id="b"
-                value={branch}
-                onChange={(e) => setBranch(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm"
-              >
-                {BRANCHES.map((b) => (
-                  <option key={b.code} value={b.code}>
-                    {b.displayName}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="s" className="mb-1 block text-sm font-medium">
-                Subject (optional)
-              </label>
-              <input
-                id="s"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                placeholder="e.g. DBMS"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm"
-              />
-            </div>
+          <div>
+            <label htmlFor="s" className="mb-1 block text-sm font-medium">
+              Subject (optional)
+            </label>
+            <input
+              id="s"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              placeholder="e.g. DBMS"
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm"
+            />
           </div>
           <div className="flex items-center justify-between">
             <Button type="submit" disabled={status.kind === "loading" || question.trim().length < 3}>
