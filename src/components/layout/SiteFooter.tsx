@@ -28,8 +28,8 @@ export function SiteFooter() {
               <span className="text-[var(--accent)]">Saathi</span>
             </p>
             <p className="mt-2 max-w-xs text-sm text-[var(--muted)]">
-              GATE prep with friends: previous-year questions, practice papers, AI doubt help and
-              study rooms to stay on track together.
+              GATE CS &amp; IT prep with friends: official papers, previous-year questions, AI doubt
+              help and study rooms to stay on track together.
             </p>
             <p className="mt-4 text-xs text-[var(--muted-light)]">Free to start · No card required</p>
           </div>

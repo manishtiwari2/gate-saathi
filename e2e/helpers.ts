@@ -14,7 +14,8 @@ export async function devLogin(page: Page, name = "E2E Tester") {
   const email = `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@gate-saathi.test`;
   await page.getByPlaceholder("you@example.com").fill(email);
   await page.getByPlaceholder("Your name").fill(name);
-  await page.getByRole("button", { name: "Continue" }).click();
+  // exact: with Supabase configured, "Continue with Google/GitHub" also match.
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.waitForURL((u) => !u.pathname.startsWith("/login"));
   await page.waitForLoadState("networkidle");
   return email;
