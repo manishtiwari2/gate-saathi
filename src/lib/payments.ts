@@ -1,4 +1,6 @@
 import Razorpay from "razorpay";
+import { validatePaymentVerification } from "razorpay/dist/utils/razorpay-utils";
+import { db } from "@/lib/db";
 
 const DEFAULT_PRICE_PAISE = 4900; // Rs 49
 
@@ -50,4 +52,24 @@ export async function createPremiumOrder(receipt: string, userId: string) {
     receipt, // Razorpay allows at most 40 characters
     notes: { userId, product: "premium-pass" },
   });
+}
+
+/** True only if Razorpay signed this order + payment pair with our key secret. */
+export function verifyPaymentSignature(orderId: string, paymentId: string, signature: string): boolean {
+  return validatePaymentVerification(
+    { order_id: orderId, payment_id: paymentId },
+    signature,
+    process.env.RAZORPAY_KEY_SECRET!,
+  );
+}
+
+/** Mark the order paid and grant Premium, together. Repeating it changes nothing. */
+export async function markPaymentPaid(orderId: string, userId: string, paymentId: string) {
+  await db.$transaction([
+    db.payment.updateMany({
+      where: { orderId, status: { not: "paid" } },
+      data: { status: "paid", paymentId, paidAt: new Date() },
+    }),
+    db.user.update({ where: { id: userId }, data: { plan: "premium" } }),
+  ]);
 }
